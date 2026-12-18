@@ -1,0 +1,835 @@
+/* BizAgent landing page. Follows the DESIGN SYSTEM in CLAUDE.md. */
+
+:root {
+    --silver-start: #E8EAED;
+    --silver-end: #D3D6DB;
+    --maroon-deep: #5E1224;
+    --maroon: #8C1D36;
+    --black: #000000;
+    --text: #2E3238;
+    --white: #FFFFFF;
+    --surface: #F4F5F7;
+    --line: #C4C8CE;
+    --maroon-gradient: linear-gradient(135deg, var(--maroon-deep) 0%, var(--maroon) 100%);
+    --font-heading: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --radius: 16px;
+    --container: 1120px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--text);
+    background: linear-gradient(180deg, var(--silver-start) 0%, var(--silver-end) 100%);
+    overflow-x: hidden;
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--font-heading);
+    color: var(--black);
+    line-height: 1.15;
+    margin: 0;
+}
+
+p {
+    margin: 0;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: var(--maroon);
+}
+
+a:focus-visible,
+.btn:focus-visible {
+    outline: 3px solid var(--maroon);
+    outline-offset: 3px;
+    border-radius: 6px;
+}
+
+.container {
+    width: 100%;
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 clamp(1.25rem, 4vw, 2.5rem);
+}
+
+/* ---------- Header ---------- */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    padding: 0.9rem clamp(1.25rem, 4vw, 2.5rem);
+    background: rgba(232, 234, 237, 0.92);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--black);
+    text-decoration: none;
+}
+
+.logo-mark {
+    position: relative;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--maroon-gradient);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 2px 6px rgba(94, 18, 36, 0.35);
+}
+
+.logo-mark::after {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--silver-start), var(--silver-end));
+}
+
+.site-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.site-nav a {
+    display: inline-block;
+    padding: 0.35rem 0;
+    font-weight: 600;
+    color: var(--text);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.site-nav a:hover {
+    color: var(--maroon);
+    border-bottom-color: var(--maroon);
+}
+
+/* ---------- Hero (metallic maroon banner) ---------- */
+
+.hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    color: var(--white);
+    background: linear-gradient(135deg, var(--maroon-deep) 0%, var(--maroon) 100%);
+    padding: clamp(4.5rem, 11vw, 7.5rem) 0;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse 60% 50% at 20% 0%, rgba(255, 255, 255, 0.22), transparent 70%),
+        linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.09) 50%, transparent 65%);
+}
+
+.hero-copy {
+    max-width: 680px;
+}
+
+.eyebrow {
+    margin-bottom: 1rem;
+    font-family: var(--font-heading);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.hero h1 {
+    margin-bottom: 1.25rem;
+    font-size: clamp(2.4rem, 6vw, 4rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+    color: var(--white);
+}
+
+.hero-lead {
+    max-width: 56ch;
+    margin-bottom: 2rem;
+    font-size: 1.15rem;
+    color: rgba(255, 255, 255, 0.92);
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+}
+
+.hero a:focus-visible {
+    outline-color: var(--white);
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.85rem 1.6rem;
+    border-radius: 999px;
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+.btn-primary {
+    color: var(--white);
+    background: var(--maroon-gradient);
+    box-shadow: 0 0 0 2px var(--white), 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.btn-primary:hover {
+    filter: brightness(1.08);
+}
+
+.btn-outline {
+    color: var(--white);
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    background: transparent;
+}
+
+.btn-outline:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* ---------- Sections ---------- */
+
+.section {
+    padding: clamp(3.5rem, 8vw, 6rem) 0;
+}
+
+.section-alt {
+    background: rgba(255, 255, 255, 0.35);
+}
+
+.section h2 {
+    margin-bottom: 1rem;
+    font-size: clamp(2rem, 4.5vw, 2.75rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.about-copy p {
+    max-width: 68ch;
+    font-size: 1.05rem;
+}
+
+.about-copy p+p {
+    margin-top: 1rem;
+}
+
+.section-intro {
+    max-width: 60ch;
+    margin-bottom: 2.5rem;
+}
+
+/* ---------- Catalog ---------- */
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.product-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: 0 6px 18px rgba(46, 50, 56, 0.12);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 26px rgba(46, 50, 56, 0.18);
+}
+
+.product-media {
+    margin: 0;
+    background: #EEF0F3;
+}
+
+.product-media img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+.product-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1.25rem;
+}
+
+.product-body h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.product-desc {
+    flex: 1;
+    font-size: 0.95rem;
+}
+
+.price {
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--maroon);
+}
+
+/* ---------- Hours and location ---------- */
+
+.visit-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+.visit-grid>div>p {
+    margin-bottom: 1.5rem;
+    max-width: 56ch;
+}
+
+.visit-card {
+    padding: 1.75rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: 0 6px 18px rgba(46, 50, 56, 0.1);
+}
+
+.visit-card+.visit-card {
+    margin-top: 0;
+}
+
+.visit-card h3 {
+    margin-bottom: 0.75rem;
+    font-size: 1.25rem;
+}
+
+address {
+    font-style: normal;
+    line-height: 1.8;
+}
+
+address a {
+    color: var(--maroon);
+}
+
+.hours {
+    margin: 0;
+}
+
+.hours>div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.hours>div:last-child {
+    border-bottom: 0;
+}
+
+.hours dt {
+    font-weight: 600;
+    color: var(--black);
+}
+
+.hours dd {
+    margin: 0;
+    text-align: right;
+}
+
+/* ---------- Footer (metallic maroon) ---------- */
+
+.site-footer {
+    color: var(--white);
+    background: linear-gradient(135deg, var(--maroon-deep) 0%, var(--maroon) 100%);
+    padding: 2rem 0;
+}
+
+.footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.footer-inner p {
+    font-size: 0.95rem;
+}
+
+.footer-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.footer-nav a {
+    color: var(--white);
+    font-weight: 600;
+    text-decoration: none;
+    opacity: 0.9;
+}
+
+.footer-nav a:hover {
+    text-decoration: underline;
+    opacity: 1;
+}
+
+.site-footer a:focus-visible {
+    outline-color: var(--white);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (min-width: 800px) {
+    .visit-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .site-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .hero-actions .btn {
+        width: 100%;
+    }
+
+    .site-nav ul {
+        gap: 0.25rem 1.1rem;
+    }
+
+    .visit-card {
+        padding: 1.25rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .product-card,
+    .btn,
+    .site-nav a {
+        transition: none;
+    }
+
+    .product-card:hover,
+    .btn:hover {
+        transform: none;
+    }
+}
+
+/* ---------- Chat widget ---------- */
+
+.visually-hidden {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.chat-widget {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 50;
+    font-family: var(--font-body);
+}
+
+/* Floating button */
+
+.chat-toggle {
+    display: grid;
+    place-items: center;
+    width: 60px;
+    height: 60px;
+    margin-left: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    color: var(--white);
+    background: var(--maroon-gradient);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 10px 24px rgba(94, 18, 36, 0.4);
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.chat-toggle:hover {
+    transform: translateY(-2px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 14px 28px rgba(94, 18, 36, 0.45);
+}
+
+.chat-toggle svg {
+    width: 26px;
+    height: 26px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.chat-icon-close {
+    display: none;
+}
+
+.chat-widget.is-open .chat-icon-open {
+    display: none;
+}
+
+.chat-widget.is-open .chat-icon-close {
+    display: block;
+}
+
+/* Window (desktop: slides up above the button) */
+
+.chat-window {
+    position: absolute;
+    right: 0;
+    bottom: 80px;
+    display: flex;
+    flex-direction: column;
+    width: min(380px, calc(100vw - 2.5rem));
+    height: min(560px, calc(100vh - 120px));
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 18px;
+    background: linear-gradient(180deg, var(--silver-start) 0%, var(--silver-end) 100%);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(24px) scale(0.98);
+    transform-origin: bottom right;
+    transition: transform 0.3s ease, opacity 0.3s ease, visibility 0s linear 0.3s;
+}
+
+.chat-widget.is-open .chat-window {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: transform 0.3s ease, opacity 0.3s ease, visibility 0s;
+}
+
+/* Header (metallic maroon) */
+
+.chat-header {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.9rem 1rem;
+    color: var(--white);
+    background: var(--maroon-gradient);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.chat-header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse 70% 90% at 15% 0%, rgba(255, 255, 255, 0.2), transparent 70%),
+        linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.08) 50%, transparent 65%);
+}
+
+.chat-heading {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    min-width: 0;
+}
+
+.chat-avatar {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--silver-start), var(--silver-end));
+    box-shadow: inset 0 0 0 3px rgba(94, 18, 36, 0.35);
+}
+
+.chat-title {
+    font-family: var(--font-heading);
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--white);
+}
+
+.chat-subtitle {
+    margin-top: 0.1rem;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.chat-close {
+    position: relative;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 50%;
+    color: var(--white);
+    background: transparent;
+    cursor: pointer;
+}
+
+.chat-close:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.chat-close svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+}
+
+/* Message area */
+
+.chat-log {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 1rem;
+    scroll-behavior: smooth;
+}
+
+.chat-empty {
+    margin: auto;
+    font-size: 0.9rem;
+    text-align: center;
+    opacity: 0.75;
+}
+
+.msg {
+    max-width: 82%;
+    padding: 0.6rem 0.9rem;
+    border-radius: 16px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.msg-user {
+    align-self: flex-end;
+    color: var(--white);
+    background: var(--maroon-gradient);
+    border-bottom-right-radius: 4px;
+    box-shadow: 0 3px 10px rgba(94, 18, 36, 0.25);
+}
+
+.msg-bot {
+    align-self: flex-start;
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid var(--line);
+    border-bottom-left-radius: 4px;
+}
+
+/* Input row */
+
+.chat-form {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    padding-bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+    background: rgba(255, 255, 255, 0.5);
+    border-top: 1px solid var(--line);
+}
+
+.chat-input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.7rem 1rem;
+    font: inherit;
+    font-size: 16px;
+    /* 16px prevents iOS zoom on focus */
+    color: var(--text);
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+}
+
+.chat-input::placeholder {
+    color: #6B7079;
+}
+
+.chat-input:focus {
+    outline: 2px solid var(--maroon);
+    outline-offset: 1px;
+}
+
+.chat-send {
+    flex-shrink: 0;
+    padding: 0.7rem 1.1rem;
+    font-family: var(--font-heading);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--white);
+    background: var(--maroon-gradient);
+    border: 0;
+    border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(94, 18, 36, 0.3);
+    cursor: pointer;
+}
+
+.chat-send:hover {
+    filter: brightness(1.08);
+}
+
+.chat-toggle:focus-visible,
+.chat-close:focus-visible,
+.chat-send:focus-visible {
+    outline: 3px solid var(--maroon);
+    outline-offset: 3px;
+}
+
+.chat-header .chat-close:focus-visible {
+    outline-color: var(--white);
+}
+
+/* Mobile: full-width bottom sheet */
+
+@media (max-width: 520px) {
+    .chat-widget {
+        right: 1rem;
+        bottom: 1rem;
+    }
+
+    .chat-window {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        height: min(80vh, 640px);
+        border: 0;
+        border-radius: 18px 18px 0 0;
+        box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.2);
+        transform: translateY(100%);
+        transform-origin: bottom center;
+        transition: transform 0.3s ease, visibility 0s linear 0.3s;
+    }
+
+    .chat-widget.is-open .chat-window {
+        transform: none;
+        transition: transform 0.3s ease, visibility 0s;
+    }
+
+    /* The sheet covers the bottom of the screen, so the close button in its header takes over. */
+    .chat-widget.is-open .chat-toggle {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .chat-window,
+    .chat-toggle,
+    .chat-log {
+        transition: none;
+        scroll-behavior: auto;
+    }
+
+    .chat-toggle:hover {
+        transform: none;
+    }
+}
