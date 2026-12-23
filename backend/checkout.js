@@ -1,11 +1,8 @@
-const fs = require('fs');
-const path = require('path');
 const crypto = require('crypto');
 const { getOrderSession } = require('./orderState');
 const { calculateOrderTotals } = require('./pricing');
 const { generateOrderSummary } = require('./orderSummary');
-
-const ORDERS_PATH = path.join(__dirname, '..', 'data', 'orders.json');
+const { readOrders, writeOrders } = require('./orders');
 
 const AMBIGUOUS_PATTERN =
   /\b(maybe|perhaps|possibly|probably|not sure|unsure|i think|i guess|wait|hold on|hang on|later|change|edit|modify|question)\b|\?/i;
@@ -29,18 +26,9 @@ function saveOrderToDevFile(orderRecord) {
     throw new Error('Refusing to save an unconfirmed or draft order.');
   }
 
-  let orders = [];
-  if (fs.existsSync(ORDERS_PATH)) {
-    const raw = fs.readFileSync(ORDERS_PATH, 'utf8').trim();
-    if (raw.length > 0) {
-      orders = JSON.parse(raw);
-    }
-  }
-  if (!Array.isArray(orders)) {
-    orders = [];
-  }
+  const orders = readOrders();
   orders.push(orderRecord);
-  fs.writeFileSync(ORDERS_PATH, `${JSON.stringify(orders, null, 2)}\n`, 'utf8');
+  writeOrders(orders);
 }
 
 function finalizeOrder(input, sessionId) {

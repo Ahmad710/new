@@ -1,14 +1,31 @@
+/*
+ * NOTE: File-based order storage (data/orders.json) is for local development and
+ * demo purposes only. Vercel serverless functions use an ephemeral filesystem and
+ * do not guarantee persistent file writes in production—replace with a managed
+ * database or external store before deploying to production.
+ */
+
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 
 const ORDERS_PATH = path.join(__dirname, '..', 'data', 'orders.json');
+const TMP_ORDERS_PATH = path.join(os.tmpdir(), 'bizagent-orders.json');
 const ORDER_STATUSES = ['NEW', 'PREPARING', 'READY', 'COMPLETED'];
 
+function resolveReadPath() {
+  if (fs.existsSync(TMP_ORDERS_PATH)) {
+    return TMP_ORDERS_PATH;
+  }
+  return ORDERS_PATH;
+}
+
 function readOrders() {
-  if (!fs.existsSync(ORDERS_PATH)) {
+  const targetPath = resolveReadPath();
+  if (!fs.existsSync(targetPath)) {
     return [];
   }
-  const raw = fs.readFileSync(ORDERS_PATH, 'utf8').trim();
+  const raw = fs.readFileSync(targetPath, 'utf8').trim();
   if (!raw) {
     return [];
   }
@@ -17,7 +34,16 @@ function readOrders() {
 }
 
 function writeOrders(orders) {
-  fs.writeFileSync(ORDERS_PATH, `${JSON.stringify(orders, null, 2)}\n`, 'utf8');
+  const payload = `${JSON.stringify(orders, null, 2)}\n`;
+  try {
+    fs.writeFileSync(ORDERS_PATH, payload, 'utf8');
+  } catch (err) {
+    if (err.code === 'EROFS' || err.code === 'EACCES' || err.code === 'EPERM') {
+      fs.writeFileSync(TMP_ORDERS_PATH, payload, 'utf8');
+      return;
+    }
+    throw err;
+  }
 }
 
 function listOrders() {
@@ -63,4 +89,10 @@ function updateOrderStatus(orderId, nextStatus) {
   return order;
 }
 
-module.exports = { ORDER_STATUSES, listOrders, updateOrderStatus };
+module.exports = {
+  ORDER_STATUSES,
+  readOrders,
+  writeOrders,
+  listOrders,
+  updateOrderStatus,
+};
