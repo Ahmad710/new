@@ -1,0 +1,47 @@
+{
+  "note": "BizAgent must only ever apply promotions where active is true.",
+  "promotions": [
+    {
+      "id": "promo-team-bundle-10",
+      "name": "Team Apparel 10% Off",
+      "rule": "10% off when ordering 3 or more items from the Apparel category in a single order.",
+      "discountType": "percentage",
+      "discountValue": 10,
+      "eligibility": {
+        "categories": ["Apparel"],
+        "minQuantity": 3,
+        "minSubtotal": null,
+        "stackable": false
+      },
+      "active": true
+    },
+    {
+      "id": "promo-office-save-15",
+      "name": "$15 Off Orders Over $100",
+      "rule": "$15 flat discount on any order with a pre-tax subtotal of $100.00 or more.",
+      "discountType": "fixed_amount",
+      "discountValue": 15.0,
+      "eligibility": {
+        "categories": [],
+        "minQuantity": null,
+        "minSubtotal": 100.0,
+        "stackable": false
+      },
+      "active": true
+    },
+    {
+      "id": "promo-drinkware-20",
+      "name": "Seasonal Breakroom 20% Off",
+      "rule": "20% off all Drinkware & Breakroom items during seasonal clearance.",
+      "discountType": "percentage",
+      "discountValue": 20,
+      "eligibility": {
+        "categories": ["Drinkware & Breakroom"],
+        "minQuantity": 1,
+        "minSubtotal": null,
+        "stackable": false
+      },
+      "active": false
+    }
+  ]
+}

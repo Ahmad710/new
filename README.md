@@ -12,3 +12,7 @@ bizagent/
 ├── prompts/         Prompt templates
 └── README.md
 ```
+
+## Development Storage
+
+- `data/orders.json` is temporary order storage for **local development only**. Revisit and replace it with proper persistent storage before deploying to production.

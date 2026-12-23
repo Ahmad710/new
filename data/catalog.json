@@ -1,0 +1,257 @@
+{
+  "currency": "USD",
+  "products": [
+    {
+      "id": "apparel-classic-hoodie",
+      "category": "Apparel",
+      "name": "Classic Hoodie",
+      "description": "Soft, midweight hoodie with a roomy kangaroo pocket and a relaxed fit for long workdays.",
+      "price": 48.0,
+      "options": {
+        "sizes": ["S", "M", "L", "XL", "XXL"],
+        "colors": ["Maroon", "Charcoal", "Heather Grey"]
+      },
+      "specifications": {
+        "material": "80% combed cotton, 20% recycled polyester (320 gsm)",
+        "fit": "Relaxed unisex fit",
+        "care": "Machine wash cold, tumble dry low"
+      },
+      "availability": {
+        "inStock": true,
+        "status": "In Stock",
+        "leadTime": "Ships in 1-2 business days"
+      }
+    },
+    {
+      "id": "apparel-team-polo",
+      "category": "Apparel",
+      "name": "Team Polo Shirt",
+      "description": "Breathable pique knit polo designed for client meetings, trade shows, and everyday office wear.",
+      "price": 36.0,
+      "options": {
+        "sizes": ["S", "M", "L", "XL", "XXL"],
+        "colors": ["Maroon", "Slate Grey", "White"]
+      },
+      "specifications": {
+        "material": "100% ring-spun cotton pique (210 gsm)",
+        "fit": "Tailored unisex fit",
+        "care": "Machine wash warm, hang dry"
+      },
+      "availability": {
+        "inStock": true,
+        "status": "In Stock",
+        "leadTime": "Ships in 1-2 business days"
+      }
+    },
+    {
+      "id": "apparel-quarter-zip",
+      "category": "Apparel",
+      "name": "Workday Quarter-Zip Pullover",
+      "description": "Structured fleece pullover with a brushed interior and smooth metal zipper for crisp layering.",
+      "price": 54.0,
+      "options": {
+        "sizes": ["S", "M", "L", "XL"],
+        "colors": ["Charcoal", "Maroon"]
+      },
+      "specifications": {
+        "material": "70% cotton, 30% polyester French terry (300 gsm)",
+        "fit": "Standard fit",
+        "care": "Machine wash cold, dry flat"
+      },
+      "availability": {
+        "inStock": true,
+        "status": "In Stock",
+        "leadTime": "Ships in 2-3 business days"
+      }
+    },
+    {
+      "id": "acc-logo-cap",
+      "category": "Accessories",
+      "name": "Logo Cap",
+      "description": "Structured six-panel cap with a curved brim and an adjustable back strap for a comfortable fit.",
+      "price": 22.0,
+      "options": {
+        "sizes": ["One Size (Adjustable)"],
+        "colors": ["Maroon/Charcoal", "All Charcoal", "Silver Grey"]
+      },
+      "specifications": {
+        "material": "100% brushed cotton twill",
+        "closure": "Metal buckle strap (54-61 cm)",
+        "care": "Spot clean only"
+      },
+      "availability": {
+        "inStock": true,
+        "status": "In Stock",
+        "leadTime": "Ships in 1-2 business days"
+      }
+    },
+    {
+      "id": "acc-canvas-tote",
+      "category": "Accessories",
+      "name": "Canvas Utility Tote",
+      "description": "Heavy-duty everyday tote with an interior laptop divider, key clip, and reinforced shoulder straps.",
+      "price": 28.0,
+      "options": {
+        "sizes": ["Standard (18L)"],
+        "colors": ["Natural/Maroon", "Charcoal"]
+      },
+      "specifications": {
+        "material": "16 oz organic cotton canvas",
+        "dimensions": "40 cm x 35 cm x 13 cm",
+        "capacity": "Fits up to a 16-inch laptop"
+      },
+      "availability": {
+        "inStock": true,
+        "status": "In Stock",
+        "leadTime": "Ships in 1-2 business days"
+      }
+    },
+    {
+      "id": "acc-laptop-sleeve",
+      "category": "Accessories",
+      "name": "Padded Laptop Sleeve",
+      "description": "Slim water-resistant sleeve with microfiber lining and a front zip pocket for chargers and cables.",
+      "price": 34.0,
+      "options": {
+        "sizes": ["14-inch", "16-inch"],
+        "colors": ["Charcoal", "Maroon"]
+      },
+      "specifications": {
+        "material": "Recycled ballistic nylon with EVA foam padding",
+        "closure": "Water-resistant YKK zipper",
+        "weight": "260 g"
+      },
+      "availability": {
+        "inStock": true,
+        "status": "Low Stock",
+        "leadTime": "Ships in 1-2 business days"
+      }
+    },
+    {
+      "id": "office-wall-clock",
+      "category": "Office & Workspace",
+      "name": "Wall Clock",
+      "description": "Clean, easy-to-read wall clock with a maroon bezel, ideal for offices, reception areas, and meeting rooms.",
+      "price": 35.0,
+      "options": {
+        "sizes": ["12-inch (30 cm)"],
+        "colors": ["Maroon Bezel", "Charcoal Bezel"]
+      },
+      "specifications": {
+        "movement": "Silent non-ticking quartz sweep",
+        "materials": "Anodized aluminum frame, glass lens",
+        "power": "1 AA battery (not included)"
+      },
+      "availability": {
+        "inStock": true,
+        "status": "In Stock",
+        "leadTime": "Ships in 1-2 business days"
+      }
+    },
+    {
+      "id": "office-notebook",
+      "category": "Office & Workspace",
+      "name": "Hardcover Dot-Grid Notebook",
+      "description": "Lay-flat meeting notebook with thick bleed-resistant paper, two ribbon bookmarks, and a back pocket.",
+      "price": 18.0,
+      "options": {
+        "sizes": ["A5 (14.8 x 21 cm)"],
+        "colors": ["Maroon", "Charcoal", "Silver Grey"]
+      },
+      "specifications": {
+        "pages": "192 numbered dot-grid pages",
+        "paper": "120 gsm acid-free ivory paper",
+        "binding": "Thread-sewn lay-flat hardcover"
+      },
+      "availability": {
+        "inStock": true,
+        "status": "In Stock",
+        "leadTime": "Ships in 1-2 business days"
+      }
+    },
+    {
+      "id": "office-desk-pen",
+      "category": "Office & Workspace",
+      "name": "Weighted Desk Pen & Stand",
+      "description": "Balanced aluminum rollerball pen with a magnetic desk base for reception counters and executive desks.",
+      "price": 26.0,
+      "options": {
+        "inkColors": ["Black 0.5mm", "Blue 0.5mm"],
+        "colors": ["Matte Charcoal", "Brushed Silver"]
+      },
+      "specifications": {
+        "material": "Machined anodized aluminum",
+        "refill": "Standard Euro-style rollerball refill",
+        "weight": "145 g (pen and base)"
+      },
+      "availability": {
+        "inStock": true,
+        "status": "In Stock",
+        "leadTime": "Ships in 1-2 business days"
+      }
+    },
+    {
+      "id": "office-desk-mat",
+      "category": "Office & Workspace",
+      "name": "Acoustic Felt Desk Mat",
+      "description": "Soft merino-blend desk mat that reduces keyboard noise, protects surfaces, and defines your workspace.",
+      "price": 32.0,
+      "options": {
+        "sizes": ["Medium (70 x 30 cm)", "Large (90 x 40 cm)"],
+        "colors": ["Heather Grey", "Charcoal"]
+      },
+      "specifications": {
+        "material": "4 mm compressed wool-blend felt",
+        "backing": "Natural cork anti-slip base",
+        "care": "Vacuum gently or spot clean"
+      },
+      "availability": {
+        "inStock": false,
+        "status": "Out of Stock",
+        "leadTime": "Restocking in 2 weeks"
+      }
+    },
+    {
+      "id": "drink-ceramic-mug",
+      "category": "Drinkware & Breakroom",
+      "name": "Ceramic Mug",
+      "description": "Sturdy ceramic mug with a grey band and a comfortable handle, made for daily coffee and tea breaks.",
+      "price": 15.0,
+      "options": {
+        "sizes": ["12 oz (355 ml)"],
+        "colors": ["Maroon/Light Grey", "Charcoal/Light Grey"]
+      },
+      "specifications": {
+        "material": "High-fired stoneware ceramic",
+        "care": "Dishwasher and microwave safe",
+        "dimensions": "9.5 cm height x 8.5 cm diameter"
+      },
+      "availability": {
+        "inStock": true,
+        "status": "In Stock",
+        "leadTime": "Ships in 1-2 business days"
+      }
+    },
+    {
+      "id": "drink-travel-tumbler",
+      "category": "Drinkware & Breakroom",
+      "name": "Insulated Travel Tumbler",
+      "description": "Double-wall vacuum tumbler with a leak-resistant sip lid that fits standard car and desk cup holders.",
+      "price": 29.0,
+      "options": {
+        "sizes": ["16 oz (473 ml)", "20 oz (591 ml)"],
+        "colors": ["Maroon", "Matte Charcoal", "Brushed Silver"]
+      },
+      "specifications": {
+        "material": "18/8 food-grade stainless steel, BPA-free lid",
+        "insulation": "Keeps drinks hot 8 hours, cold 18 hours",
+        "care": "Top-rack dishwasher safe lid, hand-wash body"
+      },
+      "availability": {
+        "inStock": true,
+        "status": "In Stock",
+        "leadTime": "Ships in 1-2 business days"
+      }
+    }
+  ]
+}

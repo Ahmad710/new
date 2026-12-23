@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BizAgent | Staff Order Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Figtree:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <a href="/" class="logo" aria-label="BizAgent storefront">
+            <span class="logo-mark" aria-hidden="true"></span>
+            <span>BizAgent</span>
+        </a>
+        <nav class="site-nav" aria-label="Staff navigation">
+            <ul>
+                <li><a href="/">Storefront</a></li>
+                <li><a href="/staff">Orders</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero staff-hero">
+            <div class="container">
+                <div class="hero-copy">
+                    <p class="eyebrow">Staff Dashboard</p>
+                    <h1>Customer Orders</h1>
+                    <p class="hero-lead">Review confirmed orders and move them from NEW through PREPARING, READY, and COMPLETED.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="staff-toolbar">
+                    <h2>Order Queue</h2>
+                    <button type="button" id="refresh-orders" class="btn btn-primary">Refresh Orders</button>
+                </div>
+                <p id="staff-status" class="staff-status" aria-live="polite"></p>
+                <div id="orders-list" class="orders-list"></div>
+            </div>
+        </section>
+    </main>
+
+    <script src="./staff.js" defer></script>
+</body>
+
+</html>
